@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="studioGlow" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#525252" />
+      <stop offset="55%" stop-color="#222222" />
+      <stop offset="100%" stop-color="#0d0d0d" />
+    </radialGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#303030" />
+      <stop offset="50%" stop-color="#191919" />
+      <stop offset="100%" stop-color="#0a0a0a" />
+    </linearGradient>
+    <linearGradient id="faceLight" x1="25%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#e5e5e5" />
+      <stop offset="48%" stop-color="#a3a3a3" />
+      <stop offset="100%" stop-color="#3b3b3b" />
+    </linearGradient>
+    <linearGradient id="rimLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="gridLines" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.06" />
+    </pattern>
+  </defs>
+
+  <!-- Studio backdrop -->
+  <rect width="800" height="1000" fill="url(#studioGlow)" />
+  <rect width="800" height="1000" fill="url(#gridLines)" />
+
+  <!-- Architectural halo rings -->
+  <circle cx="400" cy="390" r="290" fill="none" stroke="#f5f5f5" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="6 8" />
+  <circle cx="400" cy="390" r="230" fill="none" stroke="#f5f5f5" stroke-opacity="0.18" stroke-width="1" />
+  <line x1="110" y1="390" x2="690" y2="390" stroke="#f5f5f5" stroke-opacity="0.08" stroke-width="1" />
+  <line x1="400" y1="90" x2="400" y2="920" stroke="#f5f5f5" stroke-opacity="0.08" stroke-width="1" />
+
+  <!-- Shoulders & Structured Monochrome Jacket -->
+  <path d="M115 1000 C125 760 225 655 400 655 C575 655 675 760 685 1000 Z" fill="url(#suitGrad)" stroke="#f5f5f5" stroke-opacity="0.22" stroke-width="1.5" />
+  <path d="M315 662 L400 845 L485 662" fill="none" stroke="#d4d4d4" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- Neck & Shadow -->
+  <rect x="352" y="545" width="96" height="135" rx="36" fill="#525252" />
+  <path d="M352 575 Q400 625 448 575 L448 640 L352 640 Z" fill="#262626" opacity="0.7" />
+
+  <!-- Stylized High-Contrast Editorial Portrait Bust -->
+  <path d="M286 365 C286 245 332 195 400 195 C468 195 514 245 514 365 C514 480 462 575 400 575 C338 575 286 480 286 365 Z" fill="url(#faceLight)" />
+  <!-- Editorial Split Shadow on Right Side of Face -->
+  <path d="M400 195 C468 195 514 245 514 365 C514 480 462 575 400 575 Z" fill="#171717" opacity="0.52" />
+
+  <!-- Rim Highlight -->
+  <path d="M286 365 C286 245 332 195 400 195" fill="none" stroke="url(#rimLight)" stroke-width="4" />
+
+  <!-- Sculpted Hair / Top Contour -->
+  <path d="M282 340 C275 225 328 172 404 172 C478 172 522 225 516 335 C495 270 455 242 398 245 C338 248 302 278 282 340 Z" fill="#171717" />
+
+  <!-- Minimalist Architectural Eyewear / Visor Frame -->
+  <rect x="312" y="344" width="74" height="32" rx="6" fill="#121212" fill-opacity="0.78" stroke="#f5f5f5" stroke-width="1.5" stroke-opacity="0.65" />
+  <rect x="414" y="344" width="74" height="32" rx="6" fill="#121212" fill-opacity="0.88" stroke="#f5f5f5" stroke-width="1.5" stroke-opacity="0.4" />
+  <line x1="386" y1="358" x2="414" y2="358" stroke="#f5f5f5" stroke-width="1.8" stroke-opacity="0.65" />
+  <line x1="322" y1="352" x2="365" y2="352" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.45" />
+
+  <!-- Subtle Nose & Jaw Contour Lines -->
+  <path d="M400 358 L392 438 L408 444" fill="none" stroke="#262626" stroke-width="2" stroke-opacity="0.65" />
+  <line x1="372" y1="488" x2="428" y2="488" stroke="#262626" stroke-width="2.2" stroke-opacity="0.6" />
+
+  <!-- Technical HUD Frame Corners -->
+  <g stroke="#f5f5f5" stroke-opacity="0.45" stroke-width="1.5" fill="none">
+    <path d="M48 76 L48 48 L76 48" />
+    <path d="M752 76 L752 48 L724 48" />
+    <path d="M48 924 L48 952 L76 952" />
+    <path d="M752 924 L752 952 L724 952" />
+  </g>
+
+  <!-- Telemetry Metadata Stamp -->
+  <text x="64" y="90" fill="#a3a3a3" font-family="monospace" font-size="13" letter-spacing="3">PORTRAIT // MONOCHROME.RAW</text>
+  <text x="64" y="936" fill="#737373" font-family="monospace" font-size="12" letter-spacing="2">ISO 400 • 50MM F/1.4 • GRAYSCALE PROFILE</text>
+</svg>
