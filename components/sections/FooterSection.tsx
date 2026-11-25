@@ -182,13 +182,7 @@ export function FooterSection() {
           aria-hidden="true"
           className="pointer-events-none relative mt-10 flex items-center justify-center overflow-hidden select-none"
         >
-          <span
-            style={{
-              textShadow:
-                "0 1px 0 rgba(255,255,255,0.08), 0 12px 35px rgba(0,0,0,0.9)",
-            }}
-            className="text-center text-[13vw] leading-[0.86] font-black tracking-[-0.06em] whitespace-nowrap text-white/[0.05] uppercase"
-          >
+          <span className="watermark-shadow text-center text-[13vw] leading-[0.86] font-black tracking-[-0.06em] whitespace-nowrap text-white/[0.05] uppercase">
             {profile.name}
           </span>
         </div>

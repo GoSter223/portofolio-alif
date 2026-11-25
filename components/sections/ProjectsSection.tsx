@@ -74,63 +74,38 @@ function FolderCard({
             </div>
 
             {/* 3 Fanning Document Sheets Inside the Folder */}
-            {project.sheets.map((sheet, sheetIndex) => {
-              // Sheet 0 = left/back, Sheet 1 = middle, Sheet 2 = right/front
-              const openTransforms = [
-                "translate3d(-18px, -74px, 12px) rotateZ(-7deg)",
-                "translate3d(0px, -88px, 26px) rotateZ(0.5deg)",
-                "translate3d(18px, -68px, 40px) rotateZ(7.5deg)",
-              ];
-              const closedTransforms = [
-                "translate3d(-4px, -10px, 4px) rotateZ(-1.5deg)",
-                "translate3d(0px, -14px, 8px) rotateZ(0deg)",
-                "translate3d(4px, -8px, 12px) rotateZ(1.5deg)",
-              ];
-
-              return (
-                <div
-                  key={sheet.title}
-                  style={{
-                    transform: isOpen
-                      ? openTransforms[sheetIndex]
-                      : closedTransforms[sheetIndex],
-                    transition:
-                      "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease",
-                  }}
-                  className=" absolute inset-x-4 top-2 h-36 rounded-lg border border-black/15 bg-[var(--surface-sheet)] p-3 text-[var(--surface-sheet-text)] shadow-[0_10px_28px_rgba(0,0,0,0.35)]"
-                >
-                  <div className="flex items-center justify-between border-b border-black/15 pb-1.5">
-                    <span className="font-mono text-[9px] font-bold tracking-wider uppercase">
-                      {sheet.title}
-                    </span>
-                    <span className="rounded bg-black px-1.5 py-0.5 font-mono text-[8px] font-semibold text-white">
-                      {sheet.metric}
-                    </span>
-                  </div>
-                  <p className="mt-1 font-mono text-[8px] text-neutral-500">
-                    {sheet.subtitle}
-                  </p>
-                  <div className="mt-2 space-y-1 font-mono text-[8.5px] leading-tight text-neutral-800">
-                    {sheet.lines.map((line, i) => (
-                      <p key={i} className="truncate">
-                        {line}
-                      </p>
-                    ))}
-                  </div>
+            {project.sheets.map((sheet, sheetIndex) => (
+              <div
+                key={sheet.title}
+                data-sheet={sheetIndex}
+                data-open={isOpen ? "true" : "false"}
+                className="folder-sheet absolute inset-x-4 top-2 h-36 rounded-lg border border-black/15 bg-[var(--surface-sheet)] p-3 text-[var(--surface-sheet-text)] shadow-[0_10px_28px_rgba(0,0,0,0.35)]"
+              >
+                <div className="flex items-center justify-between border-b border-black/15 pb-1.5">
+                  <span className="font-mono text-[9px] font-bold tracking-wider uppercase">
+                    {sheet.title}
+                  </span>
+                  <span className="rounded bg-black px-1.5 py-0.5 font-mono text-[8px] font-semibold text-white">
+                    {sheet.metric}
+                  </span>
                 </div>
-              );
-            })}
+                <p className="mt-1 font-mono text-[8px] text-neutral-500">
+                  {sheet.subtitle}
+                </p>
+                <div className="mt-2 space-y-1 font-mono text-[8.5px] leading-tight text-neutral-800">
+                  {sheet.lines.map((line, i) => (
+                    <p key={i} className="truncate">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ))}
 
             {/* Folder Front Flap (Hinged at the bottom, tilts open in 3D on hover/click) */}
             <div
-              style={{
-                transformOrigin: "bottom center",
-                transform: isOpen
-                  ? "rotateX(-36deg) translateZ(48px)"
-                  : "rotateX(0deg) translateZ(20px)",
-                transition: "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)",
-              }}
-              className="absolute inset-0 flex flex-col justify-between rounded-xl border border-[var(--folder-border)] bg-[var(--folder-front)] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
+              data-open={isOpen ? "true" : "false"}
+              className="folder-flap absolute inset-0 flex flex-col justify-between rounded-xl border border-[var(--folder-border)] bg-[var(--folder-front)] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] tracking-[0.2em] text-[var(--text-secondary)] uppercase">

@@ -100,9 +100,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body
-        style={{
-          fontFamily: "var(--font-space-grotesk), sans-serif",
-        }}
+        suppressHydrationWarning
         className="min-h-screen antialiased selection:bg-[var(--text-primary)] selection:text-[var(--bg-primary)]"
       >
         <ThemeProvider>
