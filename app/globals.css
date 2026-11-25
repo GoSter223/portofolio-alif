@@ -85,27 +85,42 @@ body {
 .folder-sheet {
   transition:
     transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.55s ease;
+    box-shadow 0.55s ease,
+    opacity 0.45s ease;
 }
 
 .folder-sheet[data-sheet="0"][data-open="false"] {
-  transform: translate3d(-4px, -10px, 4px) rotateZ(-1.5deg);
+  transform: translate3d(-6px, -12px, 4px) rotateZ(-2deg);
 }
 .folder-sheet[data-sheet="1"][data-open="false"] {
-  transform: translate3d(0px, -14px, 8px) rotateZ(0deg);
+  transform: translate3d(0px, -16px, 8px) rotateZ(0deg);
 }
 .folder-sheet[data-sheet="2"][data-open="false"] {
-  transform: translate3d(4px, -8px, 12px) rotateZ(1.5deg);
+  transform: translate3d(6px, -10px, 12px) rotateZ(2deg);
 }
 
 .folder-sheet[data-sheet="0"][data-open="true"] {
-  transform: translate3d(-18px, -74px, 12px) rotateZ(-7deg);
+  transform: translate3d(-26px, -82px, 14px) rotateZ(-9deg);
 }
 .folder-sheet[data-sheet="1"][data-open="true"] {
-  transform: translate3d(0px, -88px, 26px) rotateZ(0.5deg);
+  transform: translate3d(0px, -96px, 28px) rotateZ(0.5deg);
 }
 .folder-sheet[data-sheet="2"][data-open="true"] {
-  transform: translate3d(18px, -68px, 40px) rotateZ(7.5deg);
+  transform: translate3d(26px, -76px, 42px) rotateZ(9deg);
+}
+
+/* Extracting animation when folder is clicked to launch sheets into the popup */
+.folder-sheet[data-sheet="0"][data-extracting="true"] {
+  transform: translate3d(-70px, -210px, 90px) rotateZ(-16deg) scale(1.12);
+  opacity: 0;
+}
+.folder-sheet[data-sheet="1"][data-extracting="true"] {
+  transform: translate3d(0px, -240px, 120px) rotateZ(0deg) scale(1.18);
+  opacity: 0;
+}
+.folder-sheet[data-sheet="2"][data-extracting="true"] {
+  transform: translate3d(70px, -210px, 90px) rotateZ(16deg) scale(1.12);
+  opacity: 0;
 }
 
 .folder-flap {
@@ -116,7 +131,10 @@ body {
   transform: rotateX(0deg) translateZ(20px);
 }
 .folder-flap[data-open="true"] {
-  transform: rotateX(-36deg) translateZ(48px);
+  transform: rotateX(-38deg) translateZ(48px);
+}
+.folder-flap[data-extracting="true"] {
+  transform: rotateX(-58deg) translateZ(64px);
 }
 
 /* Monochrome text selection */
