@@ -176,7 +176,8 @@ export function AIAssistantWidget() {
             {/* Messages Thread */}
             <div
               ref={scrollContainerRef}
-              className="flex-1 space-y-3 overflow-y-auto px-4 py-3.5 text-xs leading-relaxed"
+              data-lenis-prevent
+              className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-3.5 text-xs leading-relaxed"
             >
               {messages.map((msg) => (
                 <div

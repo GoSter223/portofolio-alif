@@ -16,6 +16,7 @@ import {
 import { profile, type ProjectItem, type ProjectSheet } from "@/data/profile";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { useSmoothScroll } from "@/components/ui/SmoothScrollProvider";
 
 /**
  * Monochrome Visual Mockup Renderer for each Archive Slide/Image.
@@ -844,6 +845,7 @@ function FolderCard({
  * - Also includes the Case Study modal for architectural deep-dives
  */
 export function ProjectsSection() {
+  const { lockScroll, unlockScroll } = useSmoothScroll();
   const [activeCaseStudy, setActiveCaseStudy] = useState<ProjectItem | null>(
     null
   );
@@ -852,6 +854,20 @@ export function ProjectsSection() {
     slideIndex: number;
     direction: number;
   } | null>(null);
+
+  const isModalOpen = Boolean(galleryPopup || activeCaseStudy);
+
+  // Lock background page & Lenis smooth scroll while a project popup/modal is open
+  useEffect(() => {
+    if (isModalOpen) {
+      lockScroll();
+    } else {
+      unlockScroll();
+    }
+    return () => {
+      unlockScroll();
+    };
+  }, [isModalOpen, lockScroll, unlockScroll]);
 
   const handleOpenGallery = useCallback(
     (project: ProjectItem, initialSlide = 0) => {
@@ -957,6 +973,7 @@ export function ProjectsSection() {
         {galleryPopup && (
           <motion.div
             key="archive-gallery-backdrop"
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -969,6 +986,7 @@ export function ProjectsSection() {
           >
             {/* Main Popup Container emerging from the folder below */}
             <motion.div
+              data-lenis-prevent
               initial={{ opacity: 0, y: 190, scale: 0.65, rotateX: 18 }}
               animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
               exit={{ opacity: 0, y: 140, scale: 0.78 }}
@@ -982,7 +1000,7 @@ export function ProjectsSection() {
               className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-[0_30px_90px_rgba(0,0,0,0.75)]"
             >
               {/* Top Header Bar */}
-              <div className="flex items-center justify-between border-b border-[var(--border-line)] bg-[var(--bg-elevated)] px-5 py-3.5 sm:px-7">
+              <div className="flex shrink-0 items-center justify-between border-b border-[var(--border-line)] bg-[var(--bg-elevated)] px-5 py-3.5 sm:px-7">
                 <div className="flex items-center gap-3">
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-primary)] font-mono text-xs font-bold">
                     {galleryPopup.project.index}
@@ -1015,7 +1033,10 @@ export function ProjectsSection() {
               </div>
 
               {/* Center Stage: Fanned Background Archive Cards + Active Visual Slide + Left/Right Controls */}
-              <div className="relative flex flex-1 flex-col justify-between overflow-y-auto px-4 py-6 sm:px-10 sm:py-8">
+              <div
+                data-lenis-prevent
+                className="relative flex min-h-0 flex-1 flex-col justify-between overflow-y-auto overscroll-contain px-4 py-6 sm:px-10 sm:py-8"
+              >
                 <div className="relative mx-auto flex w-full max-w-3xl items-center justify-center">
                   {/* Decorative Fanned Ghost Cards Behind the Active Slide (representing the other sheets extracted from the folder) */}
                   <motion.div
@@ -1204,6 +1225,7 @@ export function ProjectsSection() {
       <AnimatePresence>
         {activeCaseStudy && (
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -1214,11 +1236,12 @@ export function ProjectsSection() {
             aria-labelledby="case-study-title"
           >
             <motion.div
+              data-lenis-prevent
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.96 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-6 text-[var(--text-primary)] shadow-2xl sm:p-8"
+              className="max-h-[88vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-6 text-[var(--text-primary)] shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between gap-4 border-b border-[var(--border-line)] pb-5">
                 <div>
